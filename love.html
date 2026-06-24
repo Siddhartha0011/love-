@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Forever Love 💖</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display for headers, Inter for copy, Great Vibes for cursive -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <!-- FontAwesome for romantic icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0d0614; /* Deep romantic dark background */
+            color: #fce7f3;
+            overflow-x: hidden;
+        }
+        .font-cursive {
+            font-family: 'Great Vibes', cursive;
+        }
+        .font-serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom floating elements animation background */
+        #heart-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .floating-element {
+            position: absolute;
+            bottom: -50px;
+            animation: floatUp linear infinite;
+            will-change: transform, opacity;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+        /* Sparkle trail element */
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            background: radial-gradient(circle, #f472b6 0%, rgba(244,114,182,0) 70%);
+            border-radius: 50%;
+            mix-blend-mode: screen;
+            animation: fadeAndShrink 1s forwards;
+            z-index: 9999;
+        }
+        @keyframes fadeAndShrink {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+        }
+        /* Dynamic Tap Ripple Effect */
+        .ripple {
+            position: absolute;
+            border: 2px solid rgba(244, 114, 182, 0.6);
+            border-radius: 50%;
+            background: rgba(244, 114, 182, 0.1);
+            animation: ripple-animation 1.2s ease-out;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+        }
+        @keyframes ripple-animation {
+            0% {
+                width: 0px;
+                height: 0px;
+                opacity: 1;
+            }
+            100% {
+                width: 200px;
+                height: 200px;
+                opacity: 0;
+            }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d0614;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ec4899;
+            border-radius: 4px;
+        }
+        /* Card flip effect for custom messages */
+        .card-container {
+            perspective: 1000px;
+        }
+        .card-inner {
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        .card-container:hover .card-inner, .card-container.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            backface-visibility: hidden;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+        /* Glassmorphism utility */
+        .glass {
+            background: rgba(23, 11, 35, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(236, 72, 153, 0.15);
+        }
+        /* Pulsing Glow Animation */
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.3);
+            animation: glow 3s infinite alternate;
+        }
+        @keyframes glow {
+            0% { box-shadow: 0 0 15px rgba(236, 72, 153, 0.2); }
+            100% { box-shadow: 0 0 35px rgba(236, 72, 153, 0.6); }
+        }
+    </style>
+
+    </head>
+<body class="relative min-h-screen">
+
+    <!-- Floating Background Canvas/Hearts & Rose Petals Container -->
+    <div id="heart-container"></div>
+
+    <!-- AUDIO CONTROLLER -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button id="musicToggle" class="glass text-pink-400 hover:text-pink-300 w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-transform duration-300 hover:scale-110 border border-pink-500/30">
+            <i id="musicIcon" class="fas fa-heartbeat animate-pulse text-xl"></i>
+        </button>
+
+        <!-- ===================================================================================
+             🎵 MUSIC SETTING (Gaana Kaise Change Karein):
+             Niche diye gaye 'src="..."' ke andar aap apna koi bhi direct romantic gana (.mp3 format) 
+             ka link paste kar sakte hain. Jab aap unhe play karenge, toh wahi gana bajega!
+             =================================================================================== -->
+        <audio id="bgMusic" loop>
+            <source id="musicSource" src="C:\Users\siddh\Downloads\WhatsApp Audio 2026-06-24 at 10.36.16 PM.mpeg" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="fixed top-0 left-0 w-full z-40 glass border-b border-pink-500/10 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="#" class="font-cursive text-3xl md:text-4xl text-pink-400 hover:text-pink-300 transition duration-300">My Forever Love</a>
+            <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest font-semibold">
+                <a href="#hero" class="text-pink-200 hover:text-pink-400 transition">Us</a>
+                <a href="#gallery" class="text-pink-200 hover:text-pink-400 transition">Moments</a>
+                <a href="#reasons" class="text-pink-200 hover:text-pink-400 transition">Why I Love You</a>
+                <a href="#timeline" class="text-pink-200 hover:text-pink-400 transition">Our Story</a>
+                <a href="#letter" class="text-pink-200 hover:text-pink-400 transition">My Promise</a>
+            </div>
+            <a href="#letter" class="text-xs md:text-sm bg-gradient-to-r from-pink-600 to-rose-500 hover:from-pink-500 hover:to-rose-400 text-white font-semibold py-2.5 px-5 rounded-full shadow-md shadow-pink-500/20 transition duration-300 hover:scale-105">
+                Open Letter ✉️
+            </a>
+        </div>
+    </nav>
+
+    <!-- 1. HERO BANNER & INTRO SECTION -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 px-4 overflow-hidden z-10">
+        <div class="max-w-4xl text-center z-10 px-4">
+            <!-- Pulsing Rose Outline Asset with glowing rotation -->
+            <div class="inline-block mb-6 relative">
+                <div class="absolute inset-0 bg-pink-500 rounded-full blur-xl opacity-30 animate-pulse"></div>
+                <svg class="w-20 h-20 text-pink-500 mx-auto relative animate-bounce" style="animation-duration: 3s;" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"></path>
+                </svg>
+            </div>
+
+            <!-- Heartwarming Text -->
+            <h1 class="font-serif-title text-4xl md:text-7xl font-bold tracking-tight text-white mb-4">
+                To My Beautiful <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-rose-300 to-pink-500 font-cursive text-5xl md:text-8xl lowercase">Angel</span>
+            </h1>
+            
+            <!-- Typewriter Animated Description -->
+            <div class="min-h-[40px] mb-8">
+                <p id="typedText" class="text-lg md:text-2xl text-pink-200/90 font-light max-w-2xl mx-auto leading-relaxed italic"></p>
+            </div>
+
+            <!-- Interaction Buttons -->
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#gallery" class="px-8 py-3.5 bg-gradient-to-r from-pink-500 to-rose-500 text-white rounded-full font-semibold shadow-lg shadow-pink-500/20 hover:scale-105 transition duration-300">
+                    Explore Our Gallery
+                </a>
+                <a href="#reasons" class="px-8 py-3.5 glass text-pink-300 hover:text-white rounded-full font-semibold hover:bg-pink-500/10 transition duration-300">
+                    Why I Love You
+                </a>
+            </div>
+        </div>
+
+        <!-- Parallax Accent background circles -->
+        <div class="absolute top-1/4 left-10 w-72 h-72 bg-pink-600/10 rounded-full filter blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-10 w-96 h-96 bg-purple-600/10 rounded-full filter blur-3xl pointer-events-none"></div>
+    </section>
+
+    <!-- 2. MEMORABLE GALLERY SECTION -->
+    <section id="gallery" class="py-24 px-4 max-w-6xl mx-auto z-10 relative">
+        <div class="text-center mb-16">
+            <h2 class="font-serif-title text-3xl md:text-5xl font-bold text-white mb-4">Our Beautiful Moments</h2>
+            <div class="w-24 h-1 bg-pink-500 mx-auto rounded-full mb-4"></div>
+            <p class="text-pink-200/80 max-w-md mx-auto text-sm md:text-base">
+                Some of my favorite snapshots of your sparkling smile, beautiful eyes, and the memories we share together. Click or tap to reveal a direct whisper from my heart!
+            </p>
+        </div>
+
+        <!-- Polaroid Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Polaroid 1 -->
+            <div class="card-container group">
+                <div class="card-inner relative w-full h-[400px] cursor-pointer shadow-xl rounded-lg">
+                    <!-- Front of card (The Photo) -->
+                    <div class="card-front absolute inset-0 bg-white p-4 flex flex-col justify-between text-gray-800 rounded-lg shadow-2xl transition duration-300 group-hover:rotate-2">
+                        <div class="w-full h-4/5 overflow-hidden rounded bg-gray-100 relative">
+                            <!-- Image container with helper error fallback -->
+                            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=800" 
+                                 alt="My Love" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=800'">
+                            <div class="absolute top-2 right-2 bg-pink-500 text-white text-xs px-2 py-1 rounded-full font-bold">
+                                Pure Magic ✨
+                            </div>
+                        </div>
+                        <div class="text-center py-4">
+                            <p class="font-cursive text-3xl text-pink-600">Your Smile</p>
+                            <p class="text-xs text-gray-400 mt-1">Tap card to see my confession...</p>
+                        </div>
+                    </div>
+                    <!-- Back of card (The Love Note) -->
+                    <div class="card-back absolute inset-0 bg-gradient-to-tr from-pink-900 to-purple-900 p-6 flex flex-col justify-between rounded-lg border border-pink-500/30">
+                        <div class="flex flex-col justify-center items-center h-full text-center space-y-4">
+                            <i class="fas fa-heart text-pink-400 text-3xl animate-pulse"></i>
+                            <p class="font-serif-title text-xl text-white font-medium">"That breathtaking smile..."</p>
+                            <p class="text-pink-100 text-sm leading-relaxed font-light">
+                                The way your eyes crinkle when you laugh can instantly turn my darkest, most stressful days into absolute sunshine. I cherish every single giggle.
+                            </p>
+                        </div>
+                        <p class="text-center text-xs text-pink-400/80 italic font-cursive text-lg">My heartbeat, always.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Polaroid 2 -->
+            <div class="card-container group">
+                <div class="card-inner relative w-full h-[400px] cursor-pointer shadow-xl rounded-lg">
+                    <!-- Front of card (The Photo) -->
+                    <div class="card-front absolute inset-0 bg-white p-4 flex flex-col justify-between text-gray-800 rounded-lg shadow-2xl transition duration-300 group-hover:-rotate-2">
+                        <div class="w-full h-4/5 overflow-hidden rounded bg-gray-100 relative">
+                            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&q=80&w=800" 
+                                 alt="Holding Hands" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&q=80&w=800'">
+                            <div class="absolute top-2 right-2 bg-pink-500 text-white text-xs px-2 py-1 rounded-full font-bold">
+                                Connected ❤️
+                            </div>
+                        </div>
+                        <div class="text-center py-4">
+                            <p class="font-cursive text-3xl text-pink-600">Our Warmth</p>
+                            <p class="text-xs text-gray-400 mt-1">Tap card to see my confession...</p>
+                        </div>
+                    </div>
+                    <!-- Back of card (The Love Note) -->
+                    <div class="card-back absolute inset-0 bg-gradient-to-tr from-pink-900 to-purple-900 p-6 flex flex-col justify-between rounded-lg border border-pink-500/30">
+                        <div class="flex flex-col justify-center items-center h-full text-center space-y-4">
+                            <i class="fas fa-hand-holding-heart text-pink-400 text-3xl"></i>
+                            <p class="font-serif-title text-xl text-white font-medium">"Holding you close..."</p>
+                            <p class="text-pink-100 text-sm leading-relaxed font-light">
+                                When my hand is in yours, I feel a rare sense of profound peace and safety. It's like finding the exact piece of the puzzle I never knew I was missing.
+                            </p>
+                        </div>
+                        <p class="text-center text-xs text-pink-400/80 italic font-cursive text-lg">Safest place on Earth.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Polaroid 3 -->
+            <div class="card-container group">
+                <div class="card-inner relative w-full h-[400px] cursor-pointer shadow-xl rounded-lg">
+                    <!-- Front of card (The Photo) -->
+                    <div class="card-front absolute inset-0 bg-white p-4 flex flex-col justify-between text-gray-800 rounded-lg shadow-2xl transition duration-300 group-hover:rotate-1">
+                        <div class="w-full h-4/5 overflow-hidden rounded bg-gray-100 relative">
+                            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=800" 
+                                 alt="Lovely scenery" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=800'">
+                            <div class="absolute top-2 right-2 bg-pink-500 text-white text-xs px-2 py-1 rounded-full font-bold">
+                                Forever Vibes 🌟
+                            </div>
+                        </div>
+                        <div class="text-center py-4">
+                            <p class="font-cursive text-3xl text-pink-600">Your Radiance</p>
+                            <p class="text-xs text-gray-400 mt-1">Tap card to see my confession...</p>
+                        </div>
+                    </div>
+                    <!-- Back of card (The Love Note) -->
+                    <div class="card-back absolute inset-0 bg-gradient-to-tr from-pink-900 to-purple-900 p-6 flex flex-col justify-between rounded-lg border border-pink-500/30">
+                        <div class="flex flex-col justify-center items-center h-full text-center space-y-4">
+                            <i class="fas fa-sparkles text-pink-400 text-3xl animate-bounce"></i>
+                            <p class="font-serif-title text-xl text-white font-medium">"My ultimate muse..."</p>
+                            <p class="text-pink-100 text-sm leading-relaxed font-light">
+                                Your kindness, your sharp intelligence, and the pure beauty of your soul inspire me every day. I love you not just for who you are, but who you inspire me to be.
+                            </p>
+                        </div>
+                        <p class="text-center text-xs text-pink-400/80 italic font-cursive text-lg">My inspiration, my soul.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. REASONS WHY I LOVE YOU INTERACTIVE SECTION (25 Heartfelt Reasons!) -->
+    <section id="reasons" class="py-24 px-4 glass my-16 max-w-5xl mx-auto rounded-3xl z-10 relative shadow-2xl border border-pink-500/20 glow-effect">
+        <div class="text-center mb-12">
+            <h2 class="font-serif-title text-3xl md:text-5xl font-bold text-white mb-4">Reasons I Adore You</h2>
+            <div class="w-24 h-1 bg-pink-500 mx-auto rounded-full mb-4"></div>
+            <p class="text-pink-200/80 max-w-lg mx-auto text-sm md:text-base">
+                I could list a million reasons, but let's start with some of the sweetest. Click the magic heart below to roll a sweet thought!
+            </p>
+        </div>
+
+        <div class="flex flex-col items-center justify-center space-y-8">
+            <!-- Core Reason Box with interactive counting badge -->
+            <div class="relative w-full max-w-xl">
+                <div class="absolute -top-4 -right-4 bg-pink-600 text-white text-xs font-bold px-3 py-1.5 rounded-full z-10 shadow-lg" id="reasonBadge">
+                    Note #1
+                </div>
+                <div id="reasonCard" class="bg-[#1a0e28] border-2 border-pink-500/40 p-8 md:p-12 rounded-2xl text-center min-h-[220px] flex flex-col justify-center items-center shadow-lg transform transition duration-500 hover:scale-102">
+                    <i class="fas fa-quote-left text-pink-500/30 text-3xl mb-4 self-start"></i>
+                    <p id="reasonText" class="text-xl md:text-2xl font-serif-title italic text-pink-100 font-light px-4 leading-relaxed">
+                        "Tumhari aankhein, jo bina bole hi mere dil ki saari baatein samajh leti hain."
+                    </p>
+                    <i class="fas fa-quote-right text-pink-500/30 text-3xl mt-4 self-end"></i>
+                </div>
+            </div>
+
+            <!-- Big Interactive Heart Button -->
+            <div class="relative group">
+                <div class="absolute -inset-1 bg-gradient-to-r from-pink-600 to-rose-600 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-300 animate-pulse"></div>
+                <button id="nextReasonBtn" class="relative bg-[#170b23] border border-pink-500/50 hover:bg-pink-900/40 text-pink-300 hover:text-white font-bold py-4 px-8 rounded-full flex items-center space-x-3 transition duration-300">
+                    <span class="text-lg">Roll Special Love Note 💖</span>
+                    <i class="fas fa-heart text-pink-500 group-hover:scale-125 transition duration-300"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. LOVE TIMELINE STORY -->
+    <section id="timeline" class="py-24 px-4 max-w-5xl mx-auto z-10 relative">
+        <div class="text-center mb-16">
+            <h2 class="font-serif-title text-3xl md:text-5xl font-bold text-white mb-4">Our Beautiful Journey</h2>
+            <div class="w-24 h-1 bg-pink-500 mx-auto rounded-full mb-4"></div>
+            <p class="text-pink-200/80 max-w-md mx-auto text-sm md:text-base">
+                A brief stroll down memory lane, remembering the steps that brought us to where we are now.
+            </p>
+        </div>
+
+        <!-- Vertical Timeline Line -->
+        <div class="relative border-l-2 border-pink-500/30 ml-4 md:ml-1/2 md:mx-auto">
+            <!-- Timeline Item 1 -->
+            <div class="mb-12 relative flex flex-col md:flex-row items-start md:justify-between">
+                <!-- Timeline Dot -->
+                <div class="absolute left-[-9px] md:left-1/2 md:translate-x-[-50%] bg-pink-500 w-4 h-4 rounded-full border-4 border-[#0d0614] shadow-md shadow-pink-500/50"></div>
+                
+                <!-- Left Content -->
+                <div class="w-full md:w-[45%] pl-6 md:pl-0 md:text-right">
+                    <div class="glass p-6 rounded-2xl border-l-4 border-pink-500 hover:border-pink-400 transition-all duration-300 transform hover:-translate-y-1">
+                        <span class="text-pink-400 font-bold tracking-wider uppercase text-xs">Chapter One</span>
+                        <h3 class="text-xl font-bold text-white mt-1">The First Hello 👋</h3>
+                        <p class="text-pink-200/70 text-sm mt-2 leading-relaxed">
+                            That beautiful serendipitous moment when our paths crossed. A simple greeting that quietly shifted my entire world on its axis, leading to the best adventure of my life.
+                        </p>
+                    </div>
+                </div>
+                <!-- Spacer for layout -->
+                <div class="hidden md:block w-[45%]"></div>
+            </div>
+
+            <!-- Timeline Item 2 -->
+            <div class="mb-12 relative flex flex-col md:flex-row-reverse items-start md:justify-between">
+                <!-- Timeline Dot -->
+                <div class="absolute left-[-9px] md:left-1/2 md:translate-x-[-50%] bg-pink-500 w-4 h-4 rounded-full border-4 border-[#0d0614] shadow-md shadow-pink-500/50"></div>
+                
+                <!-- Right Content -->
+                <div class="w-full md:w-[45%] pl-6 md:pl-0">
+                    <div class="glass p-6 rounded-2xl border-l-4 border-rose-500 md:border-l-0 md:border-r-4 hover:border-rose-400 transition-all duration-300 transform hover:-translate-y-1">
+                        <span class="text-rose-400 font-bold tracking-wider uppercase text-xs">Chapter Two</span>
+                        <h3 class="text-xl font-bold text-white mt-1">The Spark ⚡</h3>
+                        <p class="text-pink-200/70 text-sm mt-2 leading-relaxed">
+                            Late night conversations that rolled seamlessly into sunrise. Discovering each other's secrets, dreams, jokes, and realization that we couldn't go another day without talking.
+                        </p>
+                    </div>
+                </div>
+                <!-- Spacer -->
+                <div class="hidden md:block w-[45%]"></div>
+            </div>
+
+            <!-- Timeline Item 3 -->
+            <div class="mb-12 relative flex flex-col md:flex-row items-start md:justify-between">
+                <!-- Timeline Dot -->
+                <div class="absolute left-[-9px] md:left-1/2 md:translate-x-[-50%] bg-pink-500 w-4 h-4 rounded-full border-4 border-[#0d0614] shadow-md shadow-pink-500/50"></div>
+                
+                <!-- Left Content -->
+                <div class="w-full md:w-[45%] pl-6 md:pl-0 md:text-right">
+                    <div class="glass p-6 rounded-2xl border-l-4 border-pink-500 hover:border-pink-400 transition-all duration-300 transform hover:-translate-y-1">
+                        <span class="text-pink-400 font-bold tracking-wider uppercase text-xs">Chapter Three</span>
+                        <h3 class="text-xl font-bold text-white mt-1">Growing Stronger Together 🌱</h3>
+                        <p class="text-pink-200/70 text-sm mt-2 leading-relaxed">
+                            Through inside jokes, small trials, quiet walks, and shared triumphs. Every hurdle we leap together only reinforces the unbreakable bond that holds us in place.
+                        </p>
+                    </div>
+                </div>
+                <!-- Spacer -->
+                <div class="hidden md:block w-[45%]"></div>
+            </div>
+
+            <!-- Timeline Item 4 -->
+            <div class="relative flex flex-col md:flex-row-reverse items-start md:justify-between">
+                <!-- Timeline Dot -->
+                <div class="absolute left-[-9px] md:left-1/2 md:translate-x-[-50%] bg-pink-500 w-4 h-4 rounded-full border-4 border-[#0d0614] shadow-md shadow-pink-500/50"></div>
+                
+                <!-- Right Content -->
+                <div class="w-full md:w-[45%] pl-6 md:pl-0">
+                    <div class="glass p-6 rounded-2xl border-l-4 border-rose-500 md:border-l-0 md:border-r-4 hover:border-rose-400 transition-all duration-300 transform hover:-translate-y-1">
+                        <span class="text-rose-400 font-bold tracking-wider uppercase text-xs">The Present & Beyond</span>
+                        <h3 class="text-xl font-bold text-white mt-1">My Forever Choice ♾️</h3>
+                        <p class="text-pink-200/70 text-sm mt-2 leading-relaxed">
+                            Today, tomorrow, and every single sunset after. No matter what changes, my love for you remains fixed, steady, and infinitely deep.
+                        </p>
+                    </div>
+                </div>
+                <!-- Spacer -->
+                <div class="hidden md:block w-[45%]"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. LOVE LETTER & PROMISE BOX (WITH VIRTUAL OPENING ENVELOPE) -->
+    <section id="letter" class="py-24 px-4 max-w-4xl mx-auto z-10 relative flex flex-col items-center">
+        <div class="text-center mb-12">
+            <h2 class="font-serif-title text-3xl md:text-5xl font-bold text-white mb-4">My Private Letter to You</h2>
+            <p class="text-pink-200/80 max-w-sm mx-auto text-sm">
+                A letter that only opens when you are ready. Click the envelope below to unfold my heart.
+            </p>
+        </div>
+
+        <!-- Envelope Structure -->
+        <div class="w-full max-w-xl bg-[#1e0f2d] rounded-2xl border border-pink-500/20 shadow-2xl p-6 relative overflow-hidden transition-all duration-500" id="letterWrapper">
+            <!-- Sealed State -->
+            <div id="sealedState" class="flex flex-col items-center py-12 space-y-6">
+                <div class="relative cursor-pointer transition-transform duration-300 hover:scale-105" id="openLetterBtn">
+                    <!-- Red Heart Seal -->
+                    <div class="absolute inset-0 flex items-center justify-center z-10">
+                        <i class="fas fa-heart text-[#db2777] text-4xl hover:scale-110 active:scale-95 transition duration-200"></i>
+                    </div>
+                    <!-- Envelope SVG outline -->
+                    <svg class="w-40 h-40 text-pink-400/80" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                    </svg>
+                </div>
+                <p class="text-pink-300 text-lg font-semibold animate-pulse">Click the seal to read</p>
+            </div>
+
+            <!-- Unfolded Open State -->
+            <div id="openState" class="hidden transition-opacity duration-1000 opacity-0 flex flex-col text-gray-800 bg-amber-50 p-6 md:p-10 rounded-xl shadow-inner border-2 border-amber-200">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="text-gray-400 font-mono text-xs">Date: Forever ♾️</span>
+                    <i class="fas fa-heart text-rose-600 text-2xl animate-pulse"></i>
+                </div>
+                
+                <h3 class="font-cursive text-4xl text-rose-700 text-center mb-6">My Dearest Love,</h3>
+                
+                <div class="space-y-4 text-sm md:text-base leading-relaxed text-gray-700 font-light">
+                    <p>
+                        There are simply not enough words in any human language to fully translate how deeply you have changed my world. Before you, my heart was content with simplicity, but you showed me what it truly means to shine, laugh, and cherish life's smallest milestones.
+                    </p>
+                    <p>
+                        I love the way your eyes sparkle when you discuss things you are passionate about, the comforting sound of your heartbeat, and how safe your embrace feels. You are my brilliant beacon of hope, my favorite safe haven, and my deepest source of inspiration.
+                    </p>
+                    <p>
+                        I promise to stand by you, celebrate your bright triumphs, support you through heavy storms, and hold your hand with absolute devotion. No matter where this life leads us, please remember that my heart will always, unfailingly find its home back with you.
+                    </p>
+                </div>
+
+                <div class="mt-8 text-right border-t border-amber-200 pt-6">
+                    <p class="text-xs text-gray-400">With all my soul & devotion,</p>
+                    <p class="font-cursive text-3xl text-rose-700 mt-2">Your Forever Person ❤️</p>
+                </div>
+
+                <button id="closeLetterBtn" class="mt-8 bg-rose-600 hover:bg-rose-500 text-white font-bold py-2 px-6 rounded-full text-xs self-center transition duration-300">
+                    Fold back up
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER WITH SWEET DHADAKTA DIL -->
+    <footer class="glass border-t border-pink-500/10 py-12 px-6 text-center z-10 relative">
+        <div class="max-w-4xl mx-auto space-y-6">
+            <h2 class="font-cursive text-4xl text-pink-400">Every second with you is a treasure.</h2>
+            
+            <!-- Only one big beating heart -->
+            <div class="flex justify-center py-2">
+                <i class="fas fa-heart text-rose-500 text-5xl animate-pulse drop-shadow-[0_0_15px_rgba(239,68,68,0.75)]" style="animation-duration: 0.8s;"></i>
+            </div>
+
+            <p class="text-xs text-pink-200/50 tracking-wider uppercase mt-4">
+                Designed with pure adoration for you, my queen.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR ROMANTIC EFFECTS & LOGIC -->
+    <script>
+        // 1. FLOATING HEARTS & ROSE PETALS GENERATOR
+        const heartContainer = document.getElementById('heart-container');
+        // Visual assets: Hearts and Beautiful Rose Petals
+        const loveAssets = [
+            { text: '❤️', color: 'rgba(236, 72, 153, 0.45)' },
+            { text: '💖', color: 'rgba(244, 114, 182, 0.5)' },
+            { text: '💕', color: 'rgba(219, 39, 119, 0.4)' },
+            { text: '🌸', color: 'rgba(251, 113, 133, 0.6)' }, // Cherry Blossom / Rose Petal
+            { text: '🌹', color: 'rgba(225, 29, 72, 0.4)' }    // Red Rose
+        ];
+
+        function createRomanticElement() {
+            const el = document.createElement('div');
+            el.classList.add('floating-element');
+            
+            // Randomly select heart or rose petal asset
+            const asset = loveAssets[Math.floor(Math.random() * loveAssets.length)];
+            el.innerText = asset.text;
+            el.style.color = asset.color;
+            
+            // Randomize position, size, and duration
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = Math.random() * 22 + 16 + 'px';
+            const duration = Math.random() * 8 + 7; // between 7-15 seconds
+            el.style.animationDuration = duration + 's';
+            
+            // Random slight variations on delay
+            el.style.animationDelay = Math.random() * 4 + 's';
+            
+            heartContainer.appendChild(el);
+
+            // Clean up elements after completion to free up system memory
+            setTimeout(() => {
+                el.remove();
+            }, (duration + 4) * 1000);
+        }
+
+        // Initialize elements on screen immediately
+        for(let i = 0; i < 25; i++) {
+            createRomanticElement();
+        }
+        // Continuous loop to sustain animation atmosphere
+        setInterval(createRomanticElement, 600);
+
+
+        // 2. MOUSE SPARKLE SPARKS EFFECT (SPARKLE TRAILS)
+        document.addEventListener('mousemove', function(e) {
+            if (Math.random() > 0.18) return;
+
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            
+            const size = Math.random() * 16 + 6;
+            sparkle.style.width = size + 'px';
+            sparkle.style.height = size + 'px';
+            
+            sparkle.style.left = e.pageX + 'px';
+            sparkle.style.top = e.pageY + 'px';
+            
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => {
+                sparkle.remove();
+            }, 1000);
+        });
+
+        // Touch event sparkles compatibility for mobile displays
+        document.addEventListener('touchmove', function(e) {
+            if (Math.random() > 0.22) return;
+            const touch = e.touches[0];
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            
+            const size = Math.random() * 12 + 5;
+            sparkle.style.width = size + 'px';
+            sparkle.style.height = size + 'px';
+            
+            sparkle.style.left = touch.pageX + 'px';
+            sparkle.style.top = touch.pageY + 'px';
+            
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => {
+                sparkle.remove();
+            }, 800);
+        });
+
+        // 3. MAGICAL TAP WATER RIPPLE EFFECT
+        document.addEventListener('click', function(e) {
+            // Avoid creating ripples on buttons or interactive cards to maintain accessibility
+            if (e.target.closest('button') || e.target.closest('a') || e.target.closest('.card-container')) return;
+
+            const ripple = document.createElement('div');
+            ripple.classList.add('ripple');
+            ripple.style.left = e.pageX + 'px';
+            ripple.style.top = e.pageY + 'px';
+
+            document.body.appendChild(ripple);
+
+            setTimeout(() => {
+                ripple.remove();
+            }, 1200);
+        });
+
+        // 4. REASONS WHY I LOVE YOU ROTATING GENERATOR (25 Deep Heartfelt Reasons!)
+        const reasonsList = [
+            "Tumhari aankhein, jo bina bole hi mere dil ki saari baatein samajh leti hain. 👀",
+            "Tumhara gusse me bhi mere liye fikar dikhana aur mujhe handle karna. 💕",
+            "The way you say my name—it sounds like the most beautiful melody in the world. 🎶",
+            "Tumhari khushbu, jo mujhe hamesha sukoon aur ghar jaisa feel karati hai. 🌸",
+            "How you remember the smallest details about me that even I tend to forget. 🧠❤️",
+            "Tumhara bachpana, jo mujhe har baar tumhare aur kareeb le aata hai. 🧸",
+            "The way you hold my hand tightly when crossing the road or in a crowd. 🤝",
+            "Tumhara mere dabi hui baaton ko aur thake hue chehre ko ek pal me padh lena. 🥺",
+            "How passionately you support my dreams, even when I doubt myself. 🌟",
+            "Tumhari masoomiyat aur wo pyaari si smile jo poore kamre ko roshan kar deti hai. ✨",
+            "The beautiful warmth of your hugs that melts away all my stress and anxiety. 🫂",
+            "Tumhare sath kiye gaye wo lambe late-night calls jo kabhi khatam nahi hone chahiye. 📞",
+            "The way you trust me with your deepest secrets and vulnerable moments. 🔐",
+            "Tumhara mujhe behtar insaan banane ke liye har roz silently inspire karna. 🌱",
+            "How we can sit in absolute silence together and still feel completely happy. 🤫❤️",
+            "Tumhari bholi si aadat jab tum gusse me muh fulati ho aur phir khud hi has deti ho. 😂",
+            "The promise of forever that I see in your eyes every single time you look at me. ♾️",
+            "Tumhari bholi baten jo seedhe mere dil pe asar karti hain aur mera din bana deti hain.",
+            "Jis tarah tum mere har dukh ko apna samajh kar mujhe gale se laga leti ho. 🤗",
+            "Tumhara mere khana khane se lekar sone tak ka har choti baat par dhyan rakhna. 🍲",
+            "The way you look at me with full of admiration and pure love as if I'm your entire world.",
+            "Aapki wo bacho jaisi zidd jo mujhe har bar aapke aage haarne par majboor kar deti hai.",
+            "How you bring colors and absolute excitement into my otherwise quiet and simple life.",
+            "Tumhari awaz, jo mere har ek pareshani ko ek pal me gayab karne ki taqat rakhti hai. 🎙️",
+            "Because in a world full of temporary things, your love is my absolute and only permanent truth. 💘"
+        ];
+
+        let lastIndex = 0;
+        const reasonCard = document.getElementById('reasonCard');
+        const reasonText = document.getElementById('reasonText');
+        const nextBtn = document.getElementById('nextReasonBtn');
+        const reasonBadge = document.getElementById('reasonBadge');
+
+        nextBtn.addEventListener('click', () => {
+            // Apply scale pop animation on click
+            reasonCard.classList.add('scale-95');
+            setTimeout(() => {
+                reasonCard.classList.remove('scale-95');
+            }, 150);
+
+            let newIndex;
+            // Prevent choosing the same reason consecutively
+            do {
+                newIndex = Math.floor(Math.random() * reasonsList.length);
+            } while (newIndex === lastIndex);
+
+            lastIndex = newIndex;
+
+            // Fade transition effect
+            reasonText.style.opacity = '0';
+            setTimeout(() => {
+                reasonText.innerText = `"${reasonsList[newIndex]}"`;
+                reasonBadge.innerText = `Note #${newIndex + 1}`;
+                reasonText.style.opacity = '1';
+                reasonText.classList.add('transition', 'duration-500');
+            }, 250);
+        });
+
+
+        // 5. HERO TYPEWRITER ANIMATION EFFECT
+        const textToType = "In a world full of temporary things, you are my forever. Here is a little corner of the digital universe dedicated entirely to my absolute favorite human.";
+        const typedTextElement = document.getElementById('typedText');
+        let typeIndex = 0;
+
+        function typeWriter() {
+            if (typeIndex < textToType.length) {
+                typedTextElement.innerHTML += textToType.charAt(typeIndex);
+                typeIndex++;
+                setTimeout(typeWriter, 40); // speed of typing
+            }
+        }
+        // Start typing effect on load
+        window.addEventListener('DOMContentLoaded', typeWriter);
+
+
+        // 6. POLAROID CARD TAP (Flip mechanism support)
+        const polaroidCards = document.querySelectorAll('.card-container');
+        polaroidCards.forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.toggle('flipped');
+            });
+        });
+
+
+        // 7. ENVELOPE INTERACTIVITY (OPENING THE LETTER)
+        const openLetterBtn = document.getElementById('openLetterBtn');
+        const closeLetterBtn = document.getElementById('closeLetterBtn');
+        const sealedState = document.getElementById('sealedState');
+        const openState = document.getElementById('openState');
+        const letterWrapper = document.getElementById('letterWrapper');
+
+        openLetterBtn.addEventListener('click', () => {
+            sealedState.style.opacity = '0';
+            setTimeout(() => {
+                sealedState.classList.add('hidden');
+                openState.classList.remove('hidden');
+                setTimeout(() => {
+                    openState.classList.add('opacity-100');
+                    openState.classList.remove('opacity-0');
+                }, 50);
+            }, 300);
+        });
+
+        closeLetterBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openState.classList.add('opacity-0');
+            openState.classList.remove('opacity-100');
+            setTimeout(() => {
+                openState.classList.add('hidden');
+                sealedState.classList.remove('hidden');
+                setTimeout(() => {
+                    sealedState.style.opacity = '1';
+                }, 50);
+            }, 500);
+        });
+
+
+        // 8. MUSIC CONTROLLER (PLAY/PAUSE LOGIC)
+        const musicToggle = document.getElementById('musicToggle');
+        const musicIcon = document.getElementById('musicIcon');
+        const bgMusic = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        // Toggle sound
+        musicToggle.addEventListener('click', () => {
+            if (!isPlaying) {
+                playCurrentMusic();
+            } else {
+                pauseCurrentMusic();
+            }
+        });
+
+        function playCurrentMusic() {
+            bgMusic.play().then(() => {
+                musicIcon.className = "fas fa-music animate-spin text-lg text-pink-300";
+                musicToggle.classList.add('border-pink-400');
+                isPlaying = true;
+            }).catch(err => {
+                // Autoplay block fallback visual
+                musicIcon.className = "fas fa-heart text-rose-500 animate-bounce text-lg";
+                isPlaying = true;
+            });
+        }
+
+        function pauseCurrentMusic() {
+            bgMusic.pause();
+            musicIcon.className = "fas fa-heartbeat animate-pulse text-lg text-pink-400";
+            musicToggle.classList.remove('border-pink-400');
+            isPlaying = false;
+        }
+    </script>
+</body>
+</html>
